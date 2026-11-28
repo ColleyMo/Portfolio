@@ -160,9 +160,9 @@
       </div>
     </section>
     <section id="github" class="section">
-      <div class="section-head"><h2>GitHub contributions</h2><span class="section-note">81 contributions in the last year</span></div>
+      <div class="section-head"><h2>GitHub contributions</h2><span class="section-note">Activity chart</span></div>
       <a href="https://github.com/colleymohamed" target="_blank" rel="noreferrer" aria-label="View Muhammed Colley’s GitHub contributions">
-        <img src="https://ghchart.rshah.org/1769e0/colleymohamed" alt="GitHub contribution activity chart for Muhammed Colley" style="display:block;width:100%;height:auto;background:#fff;border:1px solid #ececed;border-radius:10px;padding:14px" />
+        <img id="contribution-chart" src="https://ghchart.rshah.org/1769e0/colleymohamed" alt="GitHub contribution activity chart for Muhammed Colley" style="display:block;width:100%;height:auto;background:#fff;border:1px solid #ececed;border-radius:10px;padding:14px" />
       </a>
     </section>
     <section id="top-repos" class="section">
@@ -200,6 +200,12 @@
       }));
     }
     loadGitHubStats();
+    const contributionChart = document.querySelector("#contribution-chart");
+    if (contributionChart) {
+      const dailyUrl = new URL(contributionChart.src);
+      dailyUrl.searchParams.set("refresh", new Date().toISOString().slice(0, 10));
+      contributionChart.src = dailyUrl.href;
+    }
     const techCards = [...document.querySelectorAll(".tech-card")];
     techCards.forEach((card, index) => card.style.setProperty("--delay", `${(index % 6) * 45}ms`));
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
