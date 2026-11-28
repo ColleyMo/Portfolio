@@ -19,8 +19,11 @@
     nav { display:flex; gap:24px; color:#676b72; font-size:13px }
     main { padding:38px 0 64px }
     h1 { margin:0 0 19px; font-size:clamp(42px,7vw,64px); line-height:1.05; letter-spacing:-.065em; font-weight:650 }
+    .cv-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
     .cv-link { display:inline-flex; align-items:center; gap:9px; padding:11px 16px; border-radius:8px; background:var(--blue); color:#fff; font-size:14px; font-weight:600; transition:background .18s ease }
     .cv-link:hover { background:#0f57bd; color:#fff }
+    .cv-download { display:inline-flex; align-items:center; gap:7px; padding:11px 16px; border:1px solid #202124; border-radius:8px; background:#202124; color:#fff; font-size:14px; font-weight:600; transition:background .18s ease,border-color .18s ease }
+    .cv-download:hover { background:#3a3b3f; border-color:#3a3b3f; color:#fff }
     .resume { margin-top:36px }
     .timeline-section + .timeline-section { margin-top:30px }
     .timeline-section h2 { margin:0 0 14px; font-size:21px; letter-spacing:-.035em }
@@ -30,6 +33,9 @@
     .timeline-item:not(:last-child)::after { content:""; position:absolute; left:5px; top:39px; bottom:-1px; width:1px; background:#cfd8e6 }
     .timeline-item h3 { margin:0; font-size:16px; font-weight:620; letter-spacing:-.02em }
     .timeline-item p { grid-column:1/-1; margin:3px 0 0; color:#6c7076; font-size:14px }
+    .education-timeline { border:0 }
+    .education-timeline .timeline-item { border:0 }
+    .education-timeline .timeline-item:not(:last-child)::after { content:""; position:absolute; left:5px; top:32px; bottom:-32px; width:1px; background:#cfd8e6 }
     .date { color:var(--muted); font-size:13px; white-space:nowrap }
     .back { display:inline-block; margin-top:30px; color:var(--blue); font-size:14px; font-weight:550 }
     footer { padding:28px 0 42px; border-top:1px solid var(--line); color:#858990; font-size:12px }
@@ -43,12 +49,15 @@
   </header>
   <main class="wrap">
     <h1>CV</h1>
-    <a class="cv-link" href="Muhammedcolley2026.pdf" target="_blank" rel="noopener" aria-label="Open Muhammed Colley's CV PDF in a new tab">View full CV <span aria-hidden="true">↗</span></a>
+    <div class="cv-actions">
+      <a class="cv-link" href="Muhammedcolley2026.pdf" target="_blank" rel="noopener" aria-label="Open Muhammed Colley's CV PDF in a new tab">View full CV <span aria-hidden="true">↗</span></a>
+      <a class="cv-download" href="Muhammedcolley2026.pdf" download>Download CV ↓</a>
+    </div>
     <section class="resume" aria-label="Education and experience">
       <section class="timeline-section" aria-labelledby="education-title">
         <h2 id="education-title">Education</h2>
-        <div class="timeline">
-          <article class="timeline-item"><h3>MSc Artificial Intelligence</h3><span class="date">2024–2025</span><p>Northumbria University · Pass</p></article>
+        <div class="timeline education-timeline">
+          <article class="timeline-item"><h3>MSc Artificial Intelligence</h3><span class="date">2024–2025</span><p>Northumbria University</p></article>
           <article class="timeline-item"><h3>BSc Computing &amp; Smart Technologies</h3><span class="date">2020–2024</span><p>Sheffield Hallam University · 2:1</p></article>
         </div>
       </section>
